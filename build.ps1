@@ -26,10 +26,10 @@ if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory "$out\classes" | Out-Null
 
 Invoke-Tool "$bt\aapt2.exe" @('link', '-o', "$out\unsigned.apk", '--manifest', "$PSScriptRoot\AndroidManifest.xml", '-I', $androidJar)
-Invoke-Tool "$jdk\javac.exe" @('-source', '8', '-target', '8', '-nowarn', '-Xlint:-options', '-classpath', $androidJar, '-d', "$out\classes",
-    "$PSScriptRoot\src\com\gblachstein\findremote\MainActivity.java")
-Invoke-Tool "$jdk\java.exe" @('-cp', "$bt\lib\d8.jar", 'com.android.tools.r8.D8', '--lib', $androidJar, '--min-api', '28', '--output', $out,
-    "$out\classes\com\gblachstein\findremote\MainActivity.class")
+$sources = @((Get-ChildItem "$PSScriptRoot\src" -Recurse -Filter *.java).FullName)
+Invoke-Tool "$jdk\javac.exe" (@('-source', '8', '-target', '8', '-nowarn', '-Xlint:-options', '-classpath', $androidJar, '-d', "$out\classes") + $sources)
+$classes = @((Get-ChildItem "$out\classes" -Recurse -Filter *.class).FullName)
+Invoke-Tool "$jdk\java.exe" (@('-cp', "$bt\lib\d8.jar", 'com.android.tools.r8.D8', '--lib', $androidJar, '--min-api', '28', '--output', $out) + $classes)
 Invoke-Tool "$jdk\jar.exe" @('uf', "$out\unsigned.apk", '-C', $out, 'classes.dex')
 Invoke-Tool "$bt\zipalign.exe" @('-f', '4', "$out\unsigned.apk", "$out\aligned.apk")
 
