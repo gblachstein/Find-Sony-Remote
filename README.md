@@ -13,7 +13,7 @@ Some Sony TVs have a "find the remote" feature, started by a button on the TV. H
 - A Sony TV with Android TV or Google TV that has the find remote feature, and a remote that supports it
 - Home Assistant with the [Android TV Remote](https://www.home-assistant.io/integrations/androidtv_remote/) integration connected to the TV
 
-Tested on one TV: a Sony K-65XR80C with Android 14. Other models may not have the Sony screen this app relies on.
+Tested on one TV: a 65-inch Sony **BRAVIA 8** OLED (model K-65XR80C) with Android 14. Other models may not have the Sony screen this app relies on.
 
 ## Install
 
