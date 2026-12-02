@@ -109,3 +109,7 @@ The result is `build\find-remote.apk`. The first build creates a signing key, `k
 Remove **Find Remote** from the TV's app settings, or run `adb uninstall com.gblachstein.findremote`.
 
 This project is not affiliated with Sony.
+
+## License
+
+[MIT](LICENSE)
