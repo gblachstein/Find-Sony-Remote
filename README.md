@@ -1,4 +1,4 @@
-# Find Remote
+# Find Sony Remote
 
 A tiny Android TV app that lets Home Assistant make a Sony Bravia TV's remote control beep, so you can find it.
 
