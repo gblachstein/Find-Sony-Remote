@@ -1,0 +1,9 @@
+# Signing keys: never commit
+*.jks
+*.keystore
+
+# Build output (the APK is attached to each release)
+build/
+out/
+*.apk
+*.idsig
